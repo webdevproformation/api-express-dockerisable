@@ -3,7 +3,7 @@ const app = express();
 
 const PORT = process.env.PORT || 3000;
 
-app.get('/api/info', (req, res) =>
+app.get('/api/health', (req, res) =>  
                 res.json({ status: 'ok' }));
 
 const server = app.listen(PORT, () =>

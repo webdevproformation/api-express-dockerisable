@@ -17,6 +17,8 @@ USER node
 
 EXPOSE 3000
 
+# appel la route que l'on a créé dans l'API express
+# toutes les 30s
 HEALTHCHECK --interval=30s --timeout=3s --retries=3 \
   CMD wget -qO- http://localhost:3000/api/health || exit 1
 
