@@ -1,25 +1,33 @@
+# 1 image de base
 FROM node:20-alpine
+
+# 2 variables d'environnement
 
 ENV NODE_ENV=production \
     PORT=3000
 
-WORKDIR /app
+# 3 dossier de travail
+WORKING_DIR /app
 
-# 1) Dépendances d'abord (pour le cache)
+# 4 copy des fichiers package*.json
 COPY package*.json ./
-RUN npm ci --omit=dev
 
-# 2) Code source ensuite
-COPY src/ ./src/
+# 5  installation des dépendances clean install 
+RUN npm ci 
 
-# 3) Utilisateur non-root (fourni par l'image node)
-USER node
+# 6 COPY des sources du serveur (aucun fichier de conf à la racine du projet)
+COPY src/ ./src/ 
 
+# 7 documentation du port ouvert
 EXPOSE 3000
 
-# appel la route que l'on a créé dans l'API express
-# toutes les 30s
-HEALTHCHECK --interval=30s --timeout=3s --retries=3 \
-  CMD wget -qO- http://localhost:3000/api/health || exit 1
+# 8 sécurité changer le user qui exécute le projet dans le conteneur
+# voir la documentation
+USER node
 
-CMD ["node", "src/server.js"]
+# 9 santé du conteneur
+HEALTHCHECK --interval=30s --timeout=3s --retries=3 CMD wget -qO- http://localhost:3000/api/health || exit 1
+
+# 10 lancer le serveur 
+CMD [ 'node' , 'src/server.js' ]
+
