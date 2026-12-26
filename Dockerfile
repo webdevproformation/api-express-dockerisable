@@ -29,5 +29,6 @@ USER node
 HEALTHCHECK --interval=30s --timeout=3s --retries=3 CMD wget -qO- http://localhost:3000/api/health || exit 1
 
 # 10 lancer le serveur 
-CMD [ 'node' , 'src/server.js' ]
+# guillemet et non apostrophes
+CMD [ "node" , "src/server.js" ]
 
