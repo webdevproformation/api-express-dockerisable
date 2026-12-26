@@ -7,7 +7,7 @@ ENV NODE_ENV=production \
     PORT=3000
 
 # 3 dossier de travail
-WORKING_DIR /app
+WORKDIR /app
 
 # 4 copy des fichiers package*.json
 COPY package*.json ./
