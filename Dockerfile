@@ -10,13 +10,10 @@ ENV NODE_ENV=production \
 WORKDIR /app
 
 # 4 copy des fichiers package*.json
-COPY package*.json ./
+COPY . .
 
 # 5  installation des dépendances clean install 
 RUN npm ci 
-
-# 6 COPY des sources du serveur (aucun fichier de conf à la racine du projet)
-COPY src/ ./src/ 
 
 # 7 documentation du port ouvert
 EXPOSE 3000
