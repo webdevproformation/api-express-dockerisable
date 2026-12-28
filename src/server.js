@@ -8,6 +8,7 @@ app.get('/api/health', (req, res) =>
                 res.json({ status: 'ok' }));
 
 app.get('/api/etudiants', function(req, rep){
+  const variable = 1 ; 
   const etudiants = [
     {id : 1 , nom : 'Alain'},
     {id : 2 , nom : 'Benois'},
